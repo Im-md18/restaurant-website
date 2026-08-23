@@ -36,16 +36,6 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="images/flyfire.png" />
 
-  <!-- PWA Service Worker — riktig plassert i <head> -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then(reg => console.log('✅ PWA klar!'))
-          .catch(err => console.log('SW feil:', err));
-      });
-    }
-  </script>
 </head>
 <body>
 
@@ -155,17 +145,6 @@
         </div>
       </div>
 
-      <!-- Story card -->
-      <div class="aboutCard reveal" style="transition-delay:0.15s; background: rgba(10,8,6,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: rgba(232,184,109,0.18);">
-        <div class="aboutHead">
-          <h2>Vår historie</h2>
-          <img src="images/flyfire.png" alt="" loading="lazy" width="38" height="38" />
-        </div>
-        <p>FireFly Restaurant ble grunnlagt i 2025 av en gruppe mennesker som ønsket å skape en unik matopplevelse for sine gjester. Vi er kjent for kvalitet, service og en varm, innbydende atmosfære.</p>
-        <div class="aboutBtns">
-          <a class="btn ghost" href="about.html">Les mer</a>
-        </div>
-      </div>
 
     </div>
   </section>
@@ -260,7 +239,7 @@
       <h3>🛒 Din bestilling</h3>
       <button class="orderClearBtn" id="orderClearBtn">Tøm alle</button>
     </div>
-    <div id="orderList"><p class="orderEmpty">Ingen retter lagt til ennå.<br/>Gå til menyen og trykk «Legg til».</p></div>
+    <div id="orderList"><p class="orderEmpty">Ingen retter lagt til ennå.<br/>Gå til «Bestill mat» for å legge til retter.</p></div>
     <div class="orderTotal" id="orderTotal" style="display:none">
       <span>Totalt</span>
       <span class="orderTotalPrice" id="orderTotalPrice">0 kr</span>

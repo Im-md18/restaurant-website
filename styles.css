@@ -926,7 +926,6 @@ body.lightMode .siteHeader {
 }
 
 .menuCount { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); }
-.menuEmpty { margin-top: 1rem; color: var(--muted); }
 
 /* ── CONTACT ─────────────────────────────────────────────── */
 .contact {

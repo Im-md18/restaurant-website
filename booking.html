@@ -43,6 +43,51 @@
     }
     .bookingTab.active { background: var(--gold); color: #0d0b08; box-shadow: 0 4px 16px rgba(232,184,109,.30); }
     .bookingTab:not(.active):hover { color: var(--text); }
+
+    /* Kategorier for matbestilling */
+    .orderCategoryBar {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding: 0.35rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      background: var(--surface2);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .orderCategoryBar::-webkit-scrollbar { display: none; }
+    .orderCategoryBtn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--t), color var(--t), transform var(--t);
+    }
+    .orderCategoryBtn:hover {
+      color: var(--text);
+      background: var(--surface3);
+    }
+    .orderCategoryBtn.active {
+      background: var(--gold);
+      color: #0d0b08;
+      box-shadow: 0 4px 14px rgba(232,184,109,.22);
+    }
+    .orderCategoryBtn:active { transform: scale(.98); }
+    .orderCategoryIcon { font-size: 1rem; line-height: 1; }
     .tabContent { display: none; }
     .tabContent.active { display: block; }
 
@@ -137,6 +182,96 @@
       .cartMenuGrid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 380px) { .cartMenuGrid { grid-template-columns: 1fr; } }
+
+    /* ── SAMME FIREFLY-UTTRYKK SOM MENY / TILBUD ── */
+    .bookingHero {
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 90%, rgba(255,107,53,.16), transparent 66%),
+        radial-gradient(ellipse 52% 40% at 50% 100%, rgba(232,184,109,.13), transparent 66%),
+        radial-gradient(ellipse 90% 55% at 15% 45%, rgba(232,184,109,.05), transparent 62%),
+        var(--bg);
+    }
+    .bookingPage {
+      padding-top: 4rem;
+      padding-bottom: 5rem;
+      position: relative;
+    }
+    .bookingPage::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 420px;
+      background: radial-gradient(ellipse 55% 55% at 50% 0%, rgba(232,184,109,.055), transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .bookingTabs {
+      border-color: rgba(232,184,109,.18);
+      background: rgba(24,21,17,.72);
+      box-shadow: 0 12px 36px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.025);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: fadeUp .65s .08s var(--ease) both;
+    }
+    [data-theme="light"] .bookingTabs { background: rgba(255,255,255,.78); }
+
+    .cartMenuCard,
+    .cartSummary,
+    .cartFormWrap {
+      background:
+        linear-gradient(145deg, rgba(232,184,109,.025), transparent 42%),
+        var(--surface);
+    }
+    .cartSummary,
+    .cartFormWrap {
+      border-color: rgba(232,184,109,.14);
+      box-shadow: var(--shadowSm);
+    }
+    .cartMenuCard {
+      animation: bookingCardIn .5s var(--ease) both;
+    }
+    .cartMenuCard:nth-child(2n) { animation-delay: .035s; }
+    .cartMenuCard:nth-child(3n) { animation-delay: .07s; }
+    .cartMenuCard:hover {
+      border-color: rgba(232,184,109,.42);
+      box-shadow: 0 14px 34px rgba(0,0,0,.22), 0 0 0 1px rgba(232,184,109,.04);
+    }
+    .orderCategoryBar {
+      border-color: rgba(232,184,109,.14);
+      background: var(--surface);
+      box-shadow: var(--shadowSm);
+    }
+    .bookingFormCard,
+    .sideCard {
+      background:
+        linear-gradient(145deg, rgba(232,184,109,.028), transparent 40%),
+        var(--surface);
+      border-color: rgba(232,184,109,.13);
+    }
+    .bookingFormCard::before,
+    .sideCard::before,
+    .cartSummary::before,
+    .cartFormWrap::before {
+      opacity: .7;
+    }
+    .cartSummaryTitle,
+    .groupTitle {
+      color: var(--gold);
+    }
+    .tabContent.active {
+      animation: bookingTabIn .4s var(--ease) both;
+    }
+    @keyframes bookingCardIn {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes bookingTabIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cartMenuCard, .tabContent.active, .bookingTabs { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -172,13 +307,19 @@
 </header>
 
 <main id="main">
-  <section class="hero hero--small" aria-labelledby="bookingHeroTitle">
+  <section class="hero full bookingHero" aria-labelledby="bookingHeroTitle">
+    <canvas id="foodCanvas" aria-hidden="true"></canvas>
     <span class="heroBadge">FireFly · Grimstad</span>
-    <h1 id="bookingHeroTitle">Bestill <span class="accent">mat</span></h1>
-    <p>Velg retter fra menyen eller reserver et bord — enkelt og raskt.</p>
+    <h1 id="bookingHeroTitle">Bestill <span class="accent">mat &amp; bord</span></h1>
+    <p>Velg favorittene dine fra menyen eller reserver et bord — enkelt, raskt og samlet på ett sted.</p>
+    <div class="heroActions">
+      <a class="btn primary" href="#bookingStart">Start bestilling</a>
+      <a class="btn ghost" href="menu.html">Se menyen</a>
+    </div>
+    <div class="scrollHint" aria-hidden="true">Scroll</div>
   </section>
 
-  <section class="bookingPage" aria-label="Bestilling">
+  <section class="bookingPage" id="bookingStart" aria-label="Bestilling">
     <div class="bookingTabs" role="tablist" aria-label="Bestillingstype">
       <button class="bookingTab active" role="tab" data-tab="cart" aria-selected="true">🛒 Handlekurv</button>
       <button class="bookingTab" role="tab" data-tab="reserve" aria-selected="false">🍽️ Bestill bord</button>
@@ -190,7 +331,7 @@
         <div>
           <h2 style="font-family:var(--ff-serif);font-size:1.5rem;font-weight:400;margin-bottom:0.4rem;">Velg fra menyen</h2>
           <p class="muted" style="font-size:0.88rem;margin-bottom:1rem;">Bruk + og − for å justere antall. Handlekurven oppdateres automatisk.</p>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;" id="cartChips"></div>
+          <div class="orderCategoryBar" id="cartChips" role="tablist" aria-label="Velg matkategori"></div>
           <div class="cartMenuGrid" id="cartMenuGrid"></div>
         </div>
 
@@ -280,12 +421,12 @@
             <h3 class="groupTitle">📅 Tid og antall</h3>
             <div class="formRow">
               <div>
-                <label><span>Dato *</span><input id="rf-date" name="date" id="dateInput" type="date" required /></label>
+                <label><span>Dato *</span><input id="rf-date" name="date" type="date" required /></label>
                 <div class="fieldError" id="rf-date-err">⚠ Velg en dato</div>
               </div>
               <div>
-                <label><span>Tid *</span><input id="rf-time" name="time" type="time" min="12:00" max="22:00" required /></label>
-                <div class="fieldError" id="rf-time-err">⚠ Velg et tidspunkt</div>
+                <label><span>Tid *</span><input id="rf-time" name="time" type="time" required /></label>
+                <div class="fieldError" id="rf-time-err">⚠ Velg et tidspunkt innenfor åpningstiden for valgt dato</div>
               </div>
             </div>
             <div style="margin-top:0.85rem;">
@@ -379,44 +520,34 @@ document.querySelectorAll('.bookingTab').forEach(btn => {
   });
 });
 
-/* ── MENU DATA — hentes fra localStorage (samme som menu.html admin) ── */
-const MENU_KEY = 'ffMenu3';
-const MENU_DEFAULT = [
-  { id:1, name:'Burger',       price:150, desc:'Saftig burger med pommes frites og husets dressing.',       cat:'main',    tag:'🔥 Populær', emoji:'🍔' },
-  { id:2, name:'Kyllingpizza', price:200, desc:'Sprø bunn med mozzarella, grillet kylling og paprika.',     cat:'main',    tag:'✨ Ny',       emoji:'🍕' },
-  { id:3, name:'Frisk salat',  price:119, desc:'Blandede blader, cherrytomater, agurk og vinaigrette.',     cat:'light',   tag:'🥗 Lett',     emoji:'🥗' },
-  { id:4, name:'Kremet pasta', price:179, desc:'Fettuccine med grillet kylling i kremet hvitløkssaus.',     cat:'main',    tag:'⭐ Anbefalt', emoji:'🍝' },
-  { id:5, name:'Dagens suppe', price:99,  desc:'Varm suppe av sesongens råvarer, servert med ferskt brød.', cat:'soup',    tag:'🍲 Dagens',   emoji:'🍲' },
-  { id:6, name:'Dessert',      price:89,  desc:'Søt avslutning — spør servitøren om dagens dessert.',       cat:'dessert', tag:'🍮 Søt',      emoji:'🍮' },
-  { id:7, name:'Brus / Vann',  price:45,  desc:'Cola, Fanta, Sprite eller iskaldt vann.',                   cat:'drink',   tag:'🥤 Drikke',   emoji:'🥤' },
-  { id:8, name:'Kaffe',        price:55,  desc:'Espresso, americano, latte eller cappuccino.',               cat:'drink',   tag:'☕ Varm',     emoji:'☕' },
-];
+/* ── MENYDATA — samme datakilde som bestillingsboblen i script.js ── */
+const MENU = window.FIREFLY_MENU || [];
 
-function getMenu() {
-  try {
-    const saved = localStorage.getItem(MENU_KEY);
-    const data  = saved ? JSON.parse(saved) : null;
-    return (data && data.length) ? data : MENU_DEFAULT;
-  } catch(e) { return MENU_DEFAULT; }
-}
-
-// Bruk alltid fersk data fra localStorage
-let MENU = getMenu();
-
-// Bygg kategori-chips dynamisk basert på faktiske kategorier i menyen
+// Bygg kategori-chips fra den felles menyen.
 function buildBookingChips() {
   const wrap = document.getElementById('cartChips');
   if (!wrap) return;
-  const cats = ['all', ...new Set(getMenu().map(m => m.cat))];
-  const catLabels = { all:'Alle', main:'Hovedretter', light:'Lett', soup:'Suppe', dessert:'Dessert', drink:'Drikke' };
-  wrap.innerHTML = cats.map((c, i) =>
-    `<button class="chip${i === 0 ? ' active' : ''}" data-cat="${c}">${catLabels[c] || c}</button>`
-  ).join('');
-  wrap.querySelectorAll('.chip').forEach(btn => {
+  const cats = ['all', ...new Set(MENU.map(m => m.cat))];
+  const catLabels = {
+    all: ['🍽️', 'Alle'],
+    main: ['🍔', 'Hovedretter'],
+    light: ['🥗', 'Lett'],
+    soup: ['🍲', 'Suppe'],
+    dessert: ['🍰', 'Dessert'],
+    drink: ['🥤', 'Drikke']
+  };
+  wrap.innerHTML = cats.map((c, i) => {
+    const info = catLabels[c] || ['•', c];
+    return `<button class="orderCategoryBtn${i === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${i === 0}" data-cat="${c}"><span class="orderCategoryIcon" aria-hidden="true">${info[0]}</span><span>${info[1]}</span></button>`;
+  }).join('');
+  wrap.querySelectorAll('.orderCategoryBtn').forEach(btn => {
     btn.addEventListener('click', () => {
-      wrap.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+      wrap.querySelectorAll('.orderCategoryBtn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
-      MENU = getMenu();
+      btn.setAttribute('aria-selected', 'true');
       renderMenuGrid(btn.dataset.cat);
     });
   });
@@ -469,7 +600,6 @@ function renderCartSummary() {
 let currentCat = 'all';
 function renderMenuGrid(cat) {
   currentCat = cat;
-  MENU = getMenu(); // alltid fersk data
   const grid = document.getElementById('cartMenuGrid');
   if (!grid) return;
   const list = cat === 'all' ? MENU : MENU.filter(m => m.cat === cat);
@@ -580,6 +710,48 @@ function showErr(inputEl, errEl, show) {
   }
 }
 
+/* Åpningstid for valgt kalenderdato.
+   Fre/Lør er åpent til 02:30 neste dag, derfor er tidlig lørdag/søndag også gyldig. */
+function isValidReservationDate(value) {
+  if (!value) return false;
+  const dateInput = document.getElementById('rf-date');
+  return !dateInput?.min || value >= dateInput.min;
+}
+
+function isValidReservationTime(value) {
+  const dateValue = document.getElementById('rf-date')?.value;
+  if (!dateValue || !value) return false;
+
+  const [year, month, day] = dateValue.split('-').map(Number);
+  const selectedDay = new Date(year, month - 1, day).getDay(); // 0=søn ... 6=lør
+  const [hours, minutes] = value.split(':').map(Number);
+  const time = hours * 60 + minutes;
+  const noon = 12 * 60;
+  const tenPm = 22 * 60;
+  const twoThirty = 2 * 60 + 30;
+
+  if (selectedDay >= 1 && selectedDay <= 4) return time >= noon && time <= tenPm;
+  if (selectedDay === 5) return time >= noon; // fredag kveld, stenger lørdag 02:30
+  if (selectedDay === 6) return time <= twoThirty || time >= noon;
+  return time <= twoThirty || (time >= noon && time <= tenPm); // søndag
+}
+
+function refreshReservationTimeValidation() {
+  const timeInput = document.getElementById('rf-time');
+  const dateInput = document.getElementById('rf-date');
+  if (!timeInput || !dateInput) return;
+
+  timeInput.removeAttribute('min');
+  timeInput.removeAttribute('max');
+  if (!timeInput.value) return;
+
+  const valid = isValidReservationTime(timeInput.value);
+  timeInput.setCustomValidity(valid ? '' : 'Tidspunktet er utenfor åpningstiden for valgt dato.');
+}
+
+document.getElementById('rf-date')?.addEventListener('change', refreshReservationTimeValidation);
+document.getElementById('rf-time')?.addEventListener('change', refreshReservationTimeValidation);
+
 /* Live-validering — viser feil mens du skriver */
 function bindLiveValidation(inputId, errId, checkFn) {
   const input = document.getElementById(inputId);
@@ -600,8 +772,8 @@ bindLiveValidation('cf-phone', 'cf-phone-err', v => isValidPhone(v));
 bindLiveValidation('rf-name',   'rf-name-err',   v => v.trim().length >= 2);
 bindLiveValidation('rf-email',  'rf-email-err',  v => isValidEmail(v));
 bindLiveValidation('rf-phone',  'rf-phone-err',  v => isValidPhone(v));
-bindLiveValidation('rf-date',   'rf-date-err',   v => v.length > 0);
-bindLiveValidation('rf-time',   'rf-time-err',   v => v.length > 0);
+bindLiveValidation('rf-date',   'rf-date-err',   v => isValidReservationDate(v));
+bindLiveValidation('rf-time',   'rf-time-err',   v => isValidReservationTime(v));
 bindLiveValidation('rf-people', 'rf-people-err', v => +v >= 1 && +v <= 20);
 
 /* ── Handlekurv: valider før innsending ── */
@@ -666,8 +838,8 @@ document.getElementById('reserveSubmitBtn')?.addEventListener('click', () => {
     { id: 'rf-name',   errId: 'rf-name-err',   check: v => v.trim().length >= 2 },
     { id: 'rf-email',  errId: 'rf-email-err',  check: v => isValidEmail(v) },
     { id: 'rf-phone',  errId: 'rf-phone-err',  check: v => isValidPhone(v) },
-    { id: 'rf-date',   errId: 'rf-date-err',   check: v => v.length > 0 },
-    { id: 'rf-time',   errId: 'rf-time-err',   check: v => v.length > 0 },
+    { id: 'rf-date',   errId: 'rf-date-err',   check: v => isValidReservationDate(v) },
+    { id: 'rf-time',   errId: 'rf-time-err',   check: v => isValidReservationTime(v) },
     { id: 'rf-people', errId: 'rf-people-err', check: v => +v >= 1 && +v <= 20 },
   ];
 

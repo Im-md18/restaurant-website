@@ -1,94 +1,138 @@
 <!DOCTYPE html>
+
 <html lang="no">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" href="images/flyfire.png" type="image/png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FireFly Restaurant – Deilig mat og drikke i Grimstad. Bestill bord i dag!" />
-  <meta name="theme-color" content="#e8b86d">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- PWA -->
-  <link rel="manifest" href="/manifest.json">
-  
-  <!-- Preload kritisk -->
-  <link rel="preload" href="images/flyfire.png" as="image">
-  <link rel="preload" href="styles.css" as="style">
-  
-  <!-- Google Fonts + Formspree raskere -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://formspree.io">
-  <link rel="dns-prefetch" href="//maps.googleapis.com">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="styles.css" />
-  <title>Vår meny – FireFly Restaurant Grimstad</title>
-  <style>
-    .card { cursor: pointer; }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(232,184,109,.25);
-      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+<meta charset="utf-8"/>
+<link href="images/flyfire.png" rel="icon" type="image/png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="FireFly Restaurant – Deilig mat og drikke i Grimstad. Bestill bord i dag!" name="description"/>
+<meta content="#e8b86d" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<!-- PWA -->
+<link href="/manifest.json" rel="manifest"/>
+<!-- Preload kritisk -->
+<link as="image" href="images/flyfire.png" rel="preload"/>
+<link as="style" href="styles.css" rel="preload"/>
+<!-- Google Fonts + Formspree raskere -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://formspree.io" rel="preconnect"/>
+<link href="//maps.googleapis.com" rel="dns-prefetch"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+<title>Vår meny – FireFly Restaurant Grimstad</title>
+<style>
+    /* ── BILDEMENY ── */
+    .menuPhotoSection { padding: 1rem clamp(1.25rem, 4vw, 3rem) 3rem; }
+    .menuPhotoSection + .menuPhotoSection { padding-top: 0.5rem; }
+    .menuPhotoHeading {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 0.5rem;
     }
-    .cardImg {
-      width: 100%;
-      aspect-ratio: 16/9;
-      border-radius: 10px;
-      background: var(--surface2);
-      border: 1px solid var(--border2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      margin-bottom: 0.85rem;
-      overflow: hidden;
-      transition: transform var(--t);
-    }
-    .card:hover .cardImg { transform: scale(1.03); }
-    .cardImg img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .cardImg img.loaded { display: block; }
+    .menuPhotoIntro { margin-bottom: 2.2rem; max-width: 62ch; }
 
-    /* ── MODAL ── */
-    .modalOverlay {
+    .menuCategory { margin-top: 2.8rem; }
+    .menuCategory:first-of-type { margin-top: 0; }
+    .menuCategoryHead {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border2);
+    }
+    .menuCategoryHead h3 {
+      margin: 0;
+      font-family: var(--ff-serif);
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 400;
+      color: var(--text);
+    }
+    .menuCategoryHead span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .galleryGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .galleryItem {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--surface2);
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: block;
+      text-align: left;
+      transition: transform var(--t), border-color var(--t), box-shadow var(--t);
+    }
+    .galleryItem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .galleryCaption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 2.3rem 1rem 0.9rem;
+      color: #fff;
+      font: 500 0.92rem/1.25 var(--ff-sans);
+      background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.42) 58%, transparent);
+      pointer-events: none;
+    }
+    .galleryItem:hover, .galleryItem:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(232,184,109,.42);
+      box-shadow: 0 18px 44px rgba(0,0,0,.36);
+    }
+    .galleryItem:hover img { transform: scale(1.045); }
+    .galleryItem:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .galleryLightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.75);
+      background: rgba(0,0,0,.86);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      z-index: 1000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1.25rem;
+      z-index: 1100;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .modalOverlay.open { opacity: 1; pointer-events: all; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border2);
-      border-radius: var(--radiusLg);
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-      transform: translateY(24px) scale(0.97);
-      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
-      opacity: 0;
+    .galleryLightbox.open { opacity: 1; pointer-events: all; }
+    .galleryLightbox img {
+      max-width: min(94vw, 1000px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
       box-shadow: 0 40px 100px rgba(0,0,0,.6);
     }
-    .modalOverlay.open .modal { transform: none; opacity: 1; }
-
-    .modalClose {
-      position: absolute;
-      top: 1rem; right: 1rem;
+    .galleryLightboxClose {
+      position: fixed;
+      top: 1.25rem; right: 1.25rem;
       width: 34px; height: 34px;
       border-radius: 50%;
       background: var(--surface2);
@@ -100,809 +144,328 @@
       align-items: center;
       justify-content: center;
       transition: background var(--t), color var(--t);
-      z-index: 2;
+      z-index: 1101;
     }
-    .modalClose:hover { background: var(--ember); color: #fff; border-color: var(--ember); }
+    .galleryLightboxClose:hover { background: var(--ember); color: #fff; border-color: var(--ember); }
 
-    .modalImg {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: var(--surface2);
-      border-radius: var(--radiusLg) var(--radiusLg) 0 0;
+    @media (max-width: 860px) {
+      .galleryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    }
+    @media (max-width: 480px) {
+      .menuPhotoSection { padding-left: 1rem; padding-right: 1rem; }
+      .menuPhotoIntro { margin-bottom: 1.6rem; }
+      .menuCategory { margin-top: 2rem; }
+      .menuCategoryHead { align-items: center; }
+      .galleryGrid { gap: 0.6rem; }
+      .galleryItem { border-radius: 12px; }
+      .galleryCaption { padding: 1.8rem 0.7rem 0.65rem; font-size: 0.78rem; }
+    }
+
+    /* ── FREMHEVET «SE HELE MENYEN»-KNAPP (midt i galleriet) ── */
+    .galleryFullMenuBtn {
+      grid-column: 1 / -1;
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 1rem auto 2rem;
+      width: min(100%, 700px);
+      padding: 0;
+      border: 2px solid rgba(232,184,109,.35);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+      min-height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 5rem;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border2);
+      background: var(--surface2);
+      transition: transform var(--t), border-color var(--t), box-shadow var(--t);
     }
-    .modalImg img { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .modalImg img.loaded { display: block; }
-
-    .modalBody { padding: 1.75rem; }
-    .modalMeta { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
-    .modalTitle {
+    .galleryFullMenuBg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(3px) brightness(0.4);
+      transform: scale(1.08);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+    .galleryFullMenuOverlay {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+    .galleryFullMenuIcon { font-size: 1.8rem; line-height: 1; }
+    .galleryFullMenuText {
       font-family: var(--ff-serif);
-      font-size: 2rem;
-      font-weight: 300;
-      line-height: 1.15;
-      margin-bottom: 0.5rem;
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      font-weight: 600;
+      color: var(--gold);
     }
-    .modalPrice { font-family: var(--ff-serif); font-size: 1.5rem; color: var(--gold); font-weight: 400; }
-    .modalDesc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.75;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border2);
+    .galleryFullMenuSub { font-size: 0.82rem; color: var(--muted); }
+    .galleryFullMenuBtn:hover, .galleryFullMenuBtn:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(232,184,109,.6);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
     }
-    .modalActions { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
-    .modalOrderBtn { flex: 1; min-width: 140px; }
+    .galleryFullMenuBtn:hover .galleryFullMenuBg { transform: scale(1.14); filter: blur(3px) brightness(0.32); }
+    .galleryFullMenuBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* Fullskjermvisning når meny-knappen åpnes */
+    .galleryLightbox.fullscreenView { padding: 0; background: rgba(0,0,0,.96); }
+    .galleryLightbox.fullscreenView img {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: auto;
+      height: 100vh;
+      border-radius: 0;
+      object-fit: contain;
+    }
   </style>
-</head>
+</link></link></head>
 <body>
-
 <a class="skipLink" href="#main">Hopp til innhold</a>
-
 <!-- HEADER -->
 <header class="siteHeader">
-  <div class="headerInner">
-    <a class="brand" href="index.html" aria-label="Gå til FireFly forsiden">
-      <img src="images/flyfire.png" alt="" aria-hidden="true" />
-      <span>FireFly</span>
-    </a>
-    <nav class="navigation" id="mainNav" aria-label="Hovednavigasjon">
-      <ul>
-        <li><a href="index.html">Hjem</a></li>
-        <li><a href="about.html">Om oss</a></li>
-        <li><a class="active" href="menu.html" aria-current="page">Meny</a></li>
-        <li><a href="tilbud.html">Tilbud</a></li>
-        <li><a href="contact.html">Kontakt</a></li>
-      </ul>
-    </nav>
-    <button class="hamburger" id="hamburger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="uiSwitchWrap">
-      <label class="ui-switch" id="themeToggleLabel" title="Bytt tema" aria-label="Bytt mellom lys og mørk modus">
-        <input type="checkbox" id="themeToggle" class="themeToggleInput" />
-        <div class="slider"><div class="circle"></div></div>
-      </label>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <!-- HERO -->
-  <section class="hero full" id="menuHero" aria-labelledby="menuHeroTitle">
-    <canvas id="foodCanvas" aria-hidden="true"></canvas>
-    <span class="heroBadge">FireFly · Grimstad</span>
-    <h1 id="menuHeroTitle">Vår <span class="accent">Meny</span></h1>
-    <p>Alltid ferskt — noe for enhver smak.<br>Trykk på en rett for å se mer.</p>
-    <div class="heroActions">
-      <a class="btn primary" href="booking.html">Bestill bord</a>
-      <a class="btn ghost" href="#menuSection">Se menyen</a>
-    </div>
-    <div class="scrollHint" aria-hidden="true">Scroll</div>
-  </section>
-
-  <!-- MENU -->
-  <section class="menu" id="menuSection" aria-labelledby="menuTitle">
-    <div class="menuTop">
-      <div>
-        <h2 id="menuTitle">Våre retter</h2>
-        <p class="menuHint">Trykk på en rett for å se detaljer. Vil du bestille? Gå til <a href="booking.html" style="color:var(--gold)">bestilling →</a></p>
-      </div>
-      <div class="menuControls" role="group" aria-label="Menyfiltre">
-        <div class="searchWrap">
-          <input id="menuSearch" type="search" placeholder="Søk: burger, pizza, pasta…" aria-label="Søk i menyen" autocomplete="off" />
-        </div>
-        <div class="chips" id="menuChips"></div>
-      </div>
-    </div>
-
-    <p class="menuCount" id="menuCount" aria-live="polite"></p>
-
-    <div class="cards" id="menuCards">
-
-    </div>
-
-    <p class="menuEmpty" id="menuEmpty" hidden aria-live="polite">
-      Ingen treff. Prøv et annet søk eller kategori.
-    </p>
-  </section>
-</main>
-
-<!-- MODAL -->
-<div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal" id="modal">
-    <button class="modalClose" id="modalClose" aria-label="Lukk">✕</button>
-    <div class="modalImg" id="modalImg">
-      <span id="modalEmoji">🍔</span>
-      <img id="modalImgEl" src="" alt="" />
-    </div>
-    <div class="modalBody">
-      <div class="modalMeta">
-        <span class="tag" id="modalTag">🔥 Populær</span>
-      </div>
-      <div class="modalTitle" id="modalTitle">Burger</div>
-      <div class="modalPrice" id="modalPrice">150 kr</div>
-      <p class="modalDesc" id="modalDesc">Beskrivelse her.</p>
-      <div class="modalActions">
-        <button class="btn primary modalOrderBtn" id="modalAddBtn">+ Legg i kurv</button>
-        <a class="btn ghost" href="booking.html">Bestill bord →</a>
-        <button class="btn ghost" id="modalCloseBtn">Lukk</button>
-      </div>
-    </div>
-  </div>
+<div class="headerInner">
+<a aria-label="Gå til FireFly forsiden" class="brand" href="index.html">
+<img alt="" aria-hidden="true" src="images/flyfire.png"/>
+<span>FireFly</span>
+</a>
+<nav aria-label="Hovednavigasjon" class="navigation" id="mainNav">
+<ul>
+<li><a href="index.html">Hjem</a></li>
+<li><a href="about.html">Om oss</a></li>
+<li><a aria-current="page" class="active" href="menu.html">Meny</a></li>
+<li><a href="tilbud.html">Tilbud</a></li>
+<li><a href="contact.html">Kontakt</a></li>
+</ul>
+</nav>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Åpne meny" class="hamburger" id="hamburger">
+<span></span><span></span><span></span>
+</button>
+<div class="uiSwitchWrap">
+<label aria-label="Bytt mellom lys og mørk modus" class="ui-switch" id="themeToggleLabel" title="Bytt tema">
+<input class="themeToggleInput" id="themeToggle" type="checkbox"/>
+<div class="slider"><div class="circle"></div></div>
+</label>
 </div>
-
+</div>
+</header>
+<main id="main">
+<!-- HERO -->
+<section aria-labelledby="menuHeroTitle" class="hero full" id="menuHero">
+<canvas aria-hidden="true" id="foodCanvas"></canvas>
+<span class="heroBadge">FireFly · Grimstad</span>
+<h1 id="menuHeroTitle">Vår <span class="accent">Meny</span></h1>
+<p>Alltid ferskt — se bilder av rettene og drikkene våre.<br/>Trykk på et bilde for å forstørre.</p>
+<div class="heroActions">
+<a class="btn primary" href="booking.html">Bestill bord</a>
+<a class="btn ghost" href="#matSection">Se bilder</a>
+</div>
+<div aria-hidden="true" class="scrollHint">Scroll</div>
+</section>
+<!-- MAT -->
+<section aria-labelledby="matTitle" class="menuPhotoSection" id="matSection">
+<div class="sectionLabel" id="matTitle">Mat</div>
+<h2 class="menuPhotoHeading">Rettene våre</h2>
+<p class="muted menuPhotoIntro">Utforsk menyen etter kategori. Trykk på et bilde for å se retten større.</p>
+<button aria-label="Se hele pizzamenyen i fullskjerm" class="galleryFullMenuBtn reveal" data-full="images/menu/plakat-meny.jpg" id="fullMenuBtn" type="button">
+<img alt="" aria-hidden="true" class="galleryFullMenuBg" decoding="async" loading="lazy" src="images/menu/plakat-meny.jpg"/>
+<span class="galleryFullMenuOverlay">
+<span class="galleryFullMenuIcon">📋</span>
+<span class="galleryFullMenuText">Se hele pizzamenyen</span>
+<span class="galleryFullMenuSub">Priser og alle pizzavalg — trykk for fullskjerm</span>
+</span>
+</button>
+<div class="menuCategories"><section aria-label="Burgere" class="menuCategory"><div class="menuCategoryHead"><h3>Burgere</h3><span>Saftige burgere og komplette menyer</span></div><div class="galleryGrid"><button aria-label="Forstørr bilde: Burger med salat fra FireFly" class="galleryItem reveal" data-full="images/menu/burger-1.jpg" type="button">
+<img alt="Saftig burger med salat og tomat" decoding="async" height="506" loading="lazy" src="images/menu/burger-2.jpg" width="900"/>
+<span class="galleryCaption">Burger med salat og tomat</span></button><button aria-label="Forstørr bilde: Burger med salat" class="galleryItem reveal" data-full="images/menu/burger-3.jpg" type="button">
+<img alt="Burger med salat" decoding="async" height="506" loading="lazy" src="images/menu/burger-3.jpg" width="900"/>
+<span class="galleryCaption">Crispy Burger</span></button><button aria-label="Forstørr bilde: Burger med sylteagurk" class="galleryItem reveal" data-full="images/menu/burger-4.jpg" type="button">
+<img alt="Burger med sylteagurk" decoding="async" height="506" loading="lazy" src="images/menu/burger-4.jpg" width="900"/>
+<span class="galleryCaption">Burger med sylteagurk</span></button><button aria-label="Forstørr bilde: Burgermeny med pommes frites og brus" class="galleryItem reveal" data-full="images/menu/burger-meny-1.jpg" type="button">
+<img alt="Burgermeny med pommes frites og cola" decoding="async" height="506" loading="lazy" src="images/menu/burger-meny-2.jpg" width="900"/>
+<span class="galleryCaption">Burgermeny med pommes og cola</span></button></div></section><section aria-label="Pizza" class="menuCategory"><div class="menuCategoryHead"><h3>Pizza</h3><span>Klassikere, spesialpizza og kebabpizza</span></div><div class="galleryGrid"><button aria-label="Forstørr bilde: Pepperonipizza fra FireFly" class="galleryItem reveal" data-full="images/menu/pizza-pepperoni-1.jpg" type="button">
+<img alt="Pepperonipizza fra FireFly" decoding="async" height="506" loading="lazy" src="images/menu/pizza-pepperoni-1.jpg" width="900"/>
+<span class="galleryCaption">Pepperonipizza</span></button><button aria-label="Forstørr bilde: Pizza med pepperoni og paprika" class="galleryItem reveal" data-full="images/menu/pizza-pepperoni-2.jpg" type="button">
+<img alt="Pizza med pepperoni og paprika" decoding="async" height="506" loading="lazy" src="images/menu/pizza-pepperoni-2.jpg" width="900"/>
+<span class="galleryCaption">Pizza med pepperoni og paprika</span></button><button aria-label="Forstørr bilde: Pepperonipizza" class="galleryItem reveal" data-full="images/menu/pizza-pepperoni-3.jpg" type="button">
+<img alt="Pepperonipizza" decoding="async" height="506" loading="lazy" src="images/menu/pizza-pepperoni-3.jpg" width="900"/>
+<span class="galleryCaption">Pepperonipizza med mais</span></button><button aria-label="Forstørr bilde: Pepperonipizza med løk" class="galleryItem reveal" data-full="images/menu/pizza-pepperoni-4.jpg" type="button">
+<img alt="Pepperonipizza med løk" decoding="async" height="506" loading="lazy" src="images/menu/pizza-pepperoni-4.jpg" width="900"/>
+<span class="galleryCaption">Pepperonipizza med løk</span></button><button aria-label="Forstørr bilde: Ostepizza fra FireFly" class="galleryItem reveal" data-full="images/menu/pizza-ost.jpg" type="button">
+<img alt="Ostepizza fra FireFly" decoding="async" height="506" loading="lazy" src="images/menu/pizza-ost.jpg" width="900"/>
+<span class="galleryCaption">Ostepizza fra FireFly</span></button><button aria-label="Forstørr bilde: Fargerik pizza med paprika og løk" class="galleryItem reveal" data-full="images/menu/pizza-vegetar-1.jpg" type="button">
+<img alt="Fargerik pizza med paprika og løk" decoding="async" height="506" loading="lazy" src="images/menu/pizza-vegetar-1.jpg" width="900"/>
+<span class="galleryCaption">Vegetarpizza</span></button><button aria-label="Forstørr bilde: Pizza med sopp og løk" class="galleryItem reveal" data-full="images/menu/pizza-sopp-lok.jpg" type="button">
+<img alt="Pizza med sopp og løk" decoding="async" height="506" loading="lazy" src="images/menu/pizza-sopp-lok.jpg" width="900"/>
+<span class="galleryCaption">Pizza med sopp og løk</span></button><button aria-label="Forstørr bilde: Miks Spesial pizza" class="galleryItem reveal" data-full="images/menu/pizza-miks-1.jpg" type="button">
+<img alt="Miks Spesial pizza" decoding="async" height="506" loading="lazy" src="images/menu/pizza-miks-1.jpg" width="900"/>
+<span class="galleryCaption">Miks Spesial pizza</span></button><button aria-label="Forstørr bilde: Biffen-pizza med kjøtt" class="galleryItem reveal" data-full="images/menu/pizza-biffen.jpg" type="button">
+<img alt="Biffen-pizza med kjøtt" decoding="async" height="506" loading="lazy" src="images/menu/pizza-biffen.jpg" width="900"/>
+<span class="galleryCaption">Biffen-pizza med kjøtt</span></button><button aria-label="Forstørr bilde: Kebabpizza med løk" class="galleryItem reveal" data-full="images/menu/pizza-kebab-1.jpg" type="button">
+<img alt="Kebabpizza med løk" decoding="async" height="506" loading="lazy" src="images/menu/pizza-kebab-1.jpg" width="900"/>
+<span class="galleryCaption">Kebabpizza med løk</span></button><button aria-label="Forstørr bilde: Kebabpizza med pommes frites" class="galleryItem reveal" data-full="images/menu/pizza-kebab-pommes.jpg" type="button">
+<img alt="Kebabpizza med pommes frites" decoding="async" height="550" loading="lazy" src="images/menu/pizza-kebab-pommes.jpg" width="900"/>
+<span class="galleryCaption">Kebabpizza med pommes frites</span></button></div></section><section aria-label="Kebab &amp; wraps" class="menuCategory"><div class="menuCategoryHead"><h3>Kebab &amp; wraps</h3><span>Kebab i pita, rull, tallerken og wraps</span></div><div class="galleryGrid"><button aria-label="Forstørr bilde: Kebabrull servert på tallerken" class="galleryItem reveal" data-full="images/menu/kebabrull-1.jpg" type="button">
+<img alt="Kebabrull servert på tallerken" decoding="async" height="506" loading="lazy" src="images/menu/kebabrull-1.jpg" width="900"/>
+<span class="galleryCaption">Kebabrull servert på tallerken</span></button><button aria-label="Forstørr bilde: Kebabrull pakket i folie" class="galleryItem reveal" data-full="images/menu/kebabrull-2.jpg" type="button">
+<img alt="Kebab i pitabrød" decoding="async" height="506" loading="lazy" src="images/menu/kebab-pita-1.jpg" width="900"/>
+<span class="galleryCaption">Kebab i pitabrød</span></button><button aria-label="Forstørr bilde: Kebab servert med pitabrød og dressing" class="galleryItem reveal" data-full="images/menu/kebab-bolle.jpg" type="button">
+<img alt="Kebabrull med pommes frites" decoding="async" height="506" loading="lazy" src="images/menu/kebab-pommes.jpg" width="900"/>
+<span class="galleryCaption">Kebabrull med pommes frites</span></button><button aria-label="Forstørr bilde: Kebabtallerken med pitabrød og dressing" class="galleryItem reveal" data-full="images/menu/kebabtallerken-2.jpg" type="button">
+<img alt="Kebabtallerken med pitabrød og dressing" decoding="async" height="506" loading="lazy" src="images/menu/kebabtallerken-2.jpg" width="900"/>
+<span class="galleryCaption">Kebabtallerken med pitabrød og dressing</span></button><button aria-label="Forstørr bilde: Kebabtallerken med dressing" class="galleryItem reveal" data-full="images/menu/kebabtallerken-3.jpg" type="button">
+<img alt="Kebabtallerken med dressing" decoding="async" height="506" loading="lazy" src="images/menu/kebabtallerken-3.jpg" width="900"/>
+<span class="galleryCaption">Kebabtallerken med dressing</span></button><button aria-label="Forstørr bilde: Sprø wrap servert med salat" class="galleryItem reveal" data-full="images/menu/wrap-1.jpg" type="button">
+<img alt="Sprø wrap servert med salat" decoding="async" height="598" loading="lazy" src="images/menu/wrap-1.jpg" width="900"/>
+<span class="galleryCaption">Sprø wrap servert med salat</span></button></div></section><section aria-label="Andre favoritter" class="menuCategory"><div class="menuCategoryHead"><h3>Andre favoritter</h3><span>Snacks, tilbehør, calzone og pasta</span></div><div class="galleryGrid"><button aria-label="Forstørr bilde: Bakt calzone" class="galleryItem reveal" data-full="images/menu/calzone-1.jpg" type="button">
+<img alt="Bakt calzone" decoding="async" height="506" loading="lazy" src="images/menu/calzone-1.jpg" width="900"/>
+<span class="galleryCaption">Calzone</span></button><button aria-label="Forstørr bilde: Sprøstekte kyllingtenders med pommes frites" class="galleryItem reveal" data-full="images/menu/kyllingtenders.jpg" type="button">
+<img alt="Sprøstekte kyllingtenders med pommes frites" decoding="async" height="506" loading="lazy" src="images/menu/kyllingtenders.jpg" width="900"/>
+<span class="galleryCaption">Sprøstekte kyllingtenders med pommes frites</span></button><button aria-label="Forstørr bilde: Kyllingtenders med pommes frites" class="galleryItem reveal" data-full="images/menu/kyllingtenders-2.jpg" type="button">
+<img alt="Kyllingtenders med pommes frites" decoding="async" height="506" loading="lazy" src="images/menu/kyllingtenders-2.jpg" width="900"/>
+<span class="galleryCaption">Crispy med pommes frites</span></button><button aria-label="Forstørr bilde: Kyllingnuggets og pommes frites med dip" class="galleryItem reveal" data-full="images/menu/nuggets-pommes.jpg" type="button">
+<img alt="Kyllingnuggets og pommes frites med dip" decoding="async" height="506" loading="lazy" src="images/menu/nuggets-pommes.jpg" width="900"/>
+<span class="galleryCaption">Kyllingnuggets og pommes frites med dip</span></button><button aria-label="Forstørr bilde: Blandet fat med falafel, nuggets og dip" class="galleryItem reveal" data-full="images/menu/blandet-fat.jpg" type="button">
+<img alt="Blandet fat med falafel, nuggets og dip" decoding="async" height="506" loading="lazy" src="images/menu/blandet-fat.jpg" width="900"/>
+<span class="galleryCaption">Blandet fat med falafel, nuggets og dip</span></button><button aria-label="Forstørr bilde: Pitabrød med dressing" class="galleryItem reveal" data-full="images/menu/pitabrod-dip.jpg" type="button">
+<img alt="Pitabrød med dressing" decoding="async" height="506" loading="lazy" src="images/menu/pitabrod-dip.jpg" width="900"/>
+<span class="galleryCaption">Pitabrød med dressing</span></button><button aria-label="Forstørr bilde: Sprø pommes frites med dip" class="galleryItem reveal" data-full="images/menu/pommes-1.jpg" type="button">
+<img alt="Sprø pommes frites med dip" decoding="async" height="506" loading="lazy" src="images/menu/pommes-1.jpg" width="900"/>
+<span class="galleryCaption">Sprø pommes frites med dip</span></button><button aria-label="Forstørr bilde: Pommes frites" class="galleryItem reveal" data-full="images/menu/pommes-2.jpg" type="button">
+<img alt="Pommes frites" decoding="async" height="506" loading="lazy" src="images/menu/pommes-2.jpg" width="900"/>
+<span class="galleryCaption">Pommes frites</span></button><button aria-label="Forstørr bilde: Pommes frites med dressing" class="galleryItem reveal" data-full="images/menu/pommes-loaded.jpg" type="button">
+<img alt="Pommes frites med dressing" decoding="async" height="506" loading="lazy" src="images/menu/pommes-loaded.jpg" width="900"/>
+<span class="galleryCaption">Pommes frites med dressing</span></button><button aria-label="Forstørr bilde: Kremet pasta med kylling" class="galleryItem reveal" data-full="images/menu/pasta-1.jpg" type="button">
+<img alt="Kremet pasta med kylling" decoding="async" height="506" loading="lazy" src="images/menu/pasta-1.jpg" width="900"/>
+<span class="galleryCaption">Kremet kyllingpasta</span></button></div></section></div>
+</section>
+<!-- DRIKKE -->
+<section aria-labelledby="drikkeTitle" class="menuPhotoSection" id="drikkeSection">
+<div class="sectionLabel" id="drikkeTitle">Drikke</div>
+<h2 class="menuPhotoHeading">Drikke</h2>
+<p class="muted menuPhotoIntro">Se vårt drikkeutvalg i restauranten, eller spør oss om dagens utvalg.</p>
+</section>
+</main>
+<!-- GALLERI LIGHTBOX -->
+<div aria-label="Forstørret bilde" aria-modal="true" class="galleryLightbox" id="galleryLightbox" role="dialog">
+<button aria-label="Lukk" class="galleryLightboxClose" id="galleryLightboxClose">✕</button>
+<img alt="" id="galleryLightboxImg" src=""/>
+</div>
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="footerInner">
-    <div>
-      <h3>FireFly Restaurant</h3>
-      <p>Storgaten 33, 4876 Grimstad</p>
-      <p><a href="tel:+4797286018">+47 97 28 60 18</a></p>
-      <div class="footerSocial">
-        <a class="socialBtn" href="https://www.facebook.com/profile.php?id=61587469647280" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91V117.78c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div>
-      <h3>Åpningstider</h3>
-      <span class="openStatusBadge openNowBadge" aria-live="polite">Åpent nå</span>
-      <p>Søn – Tor:&nbsp; 12:00 – 22:00</p>
-      <p>Fre – Lør:&nbsp; 12:00 – 02:30</p>
-    </div>
-    <div>
-      <h3>Lenker</h3>
-      <p><a href="menu.html">Meny</a></p>
-      <p><a href="about.html">Om oss</a></p>
-      <p><a href="contact.html">Kontakt</a></p>
-      <p><a href="tilbud.html">Tilbud</a></p>
-      <p><a href="booking.html">Bestill mat</a></p>
-    </div>
-    <div class="footerQR">
-      <h3>Scan meg</h3>
-      <img src="images/qrkode1.png" alt="QR-kode til FireFly Restaurant" />
-    </div>
-  </div>
-  <div class="footerBottom">
-    <span>© 2026 FireFly Restaurant, Grimstad</span>
-    <span>Laget med ❤️ i Grimstad</span>
-  </div>
+<div class="footerInner">
+<div>
+<h3>FireFly Restaurant</h3>
+<p>Storgaten 33, 4876 Grimstad</p>
+<p><a href="tel:+4797286018">+47 97 28 60 18</a></p>
+<div class="footerSocial">
+<a aria-label="Facebook" class="socialBtn" href="https://www.facebook.com/profile.php?id=61587469647280" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91V117.78c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>
+</a>
+</div>
+</div>
+<div>
+<h3>Åpningstider</h3>
+<span aria-live="polite" class="openStatusBadge openNowBadge">Åpent nå</span>
+<p>Søn – Tor:  12:00 – 22:00</p>
+<p>Fre – Lør:  12:00 – 02:30</p>
+</div>
+<div>
+<h3>Lenker</h3>
+<p><a href="menu.html">Meny</a></p>
+<p><a href="about.html">Om oss</a></p>
+<p><a href="contact.html">Kontakt</a></p>
+<p><a href="tilbud.html">Tilbud</a></p>
+<p><a href="booking.html">Bestill mat</a></p>
+</div>
+<div class="footerQR">
+<h3>Scan meg</h3>
+<img alt="QR-kode til FireFly Restaurant" src="images/qrkode1.png"/>
+</div>
+</div>
+<div class="footerBottom">
+<span>© 2026 FireFly Restaurant, Grimstad</span>
+<span>Laget med ❤️ i Grimstad</span>
+</div>
 </footer>
-
 <!-- BESTILLINGSBOBLE -->
 <div class="orderBubble" id="orderBubble">
-  <div class="orderPanel" id="orderPanel">
-    <div class="orderPanelHead">
-      <h3>🛒 Din bestilling</h3>
-      <button class="orderClearBtn" id="orderClearBtn">Tøm alle</button>
-    </div>
-    <div id="orderList"><p class="orderEmpty">Ingen retter lagt til ennå.</p></div>
-    <div class="orderTotal" id="orderTotal" style="display:none">
-      <span>Totalt</span><span class="orderTotalPrice" id="orderTotalPrice">0 kr</span>
-    </div>
-    <a class="btn primary orderSendBtn" href="booking.html" id="orderSendBtn" style="display:none">Gå til bestilling →</a>
-  </div>
-  <button class="orderBubbleBtn" id="orderBubbleBtn" aria-label="Vis bestilling" aria-expanded="false">
-    🛒<span class="orderBadge" id="orderBadge" style="display:none">0</span>
-  </button>
+<div class="orderPanel" id="orderPanel">
+<div class="orderPanelHead">
+<h3>🛒 Din bestilling</h3>
+<button class="orderClearBtn" id="orderClearBtn">Tøm alle</button>
 </div>
-
+<div id="orderList"><p class="orderEmpty">Ingen retter lagt til ennå.</p></div>
+<div class="orderTotal" id="orderTotal" style="display:none">
+<span>Totalt</span><span class="orderTotalPrice" id="orderTotalPrice">0 kr</span>
+</div>
+<a class="btn primary orderSendBtn" href="booking.html" id="orderSendBtn" style="display:none">Gå til bestilling →</a>
+</div>
+<button aria-expanded="false" aria-label="Vis bestilling" class="orderBubbleBtn" id="orderBubbleBtn">
+    🛒<span class="orderBadge" id="orderBadge" style="display:none">0</span>
+</button>
+</div>
 <script src="script.js"></script>
 <script src="foodanimation.js"></script>
 <script>
-/* ============================================================
-   menu.js  — dynamisk meny + admin-panel
-   Passord: firefly2025
-============================================================ */
+/* ── Bildegalleri lightbox ─────────────────────────────── */
+(function () {
+  var lightbox = document.getElementById('galleryLightbox');
+  var lbImg    = document.getElementById('galleryLightboxImg');
+  var lbClose  = document.getElementById('galleryLightboxClose');
+  var items    = document.querySelectorAll('.galleryItem');
+  if (!lightbox || !items.length) return;
 
-var MENU_PASS = 'firefly2025';
-var MENU_KEY  = 'ffMenu3';
+  var lastFocused = null;
 
-/* ── Standard meny-data ─────────────────────────────────── */
-var DEF_MENU = [
-  { id:1, name:'Burger',       cat:'main',    emoji:'🍔', price:150, tag:'🔥 Populær',  img:'images/burger.jpg',  shortDesc:'Saftig burger med pommes frites og husets dressing.',        fullDesc:'Saftig hjemmelaget burger med sprøe pommes frites, husets dressing og sylteagurk. Serveres på briochebolla.' },
-  { id:2, name:'Kyllingpizza', cat:'main',    emoji:'🍕', price:200, tag:'✨ Ny',        img:'images/pizza.jpg',   shortDesc:'Sprø bunn med mozzarella, grillet kylling og paprika.',      fullDesc:'Sprø bunn med hjemmelaget tomatsaus, mozzarella, grillet kylling, paprika og ruccola. Ferdigbakt i steinovn.' },
-  { id:3, name:'Frisk salat',  cat:'light',   emoji:'🥗', price:119, tag:'🥗 Lett',      img:'images/salat.jpg',   shortDesc:'Blandede blader, cherrytomater, agurk og vinaigrette.',      fullDesc:'Blandede blader, cherrytomater, agurk, rødløk og en frisk vinaigrette. Kan toppes med grillet kylling (+40 kr).' },
-  { id:4, name:'Kremet pasta', cat:'main',    emoji:'🍝', price:179, tag:'⭐ Anbefalt',  img:'images/pasta.jpg',   shortDesc:'Fettuccine med kylling i kremet hvitløkssaus.',              fullDesc:'Fettuccine med grillet kylling i kremet hvitløkssaus med parmesanost og frisk basilikum.' },
-  { id:5, name:'Dagens suppe', cat:'soup',    emoji:'🍲', price:99,  tag:'🍲 Dagens',   img:'images/suppe.jpg',   shortDesc:'Varm suppe av sesongens råvarer, servert med brød.',         fullDesc:'Varm suppe laget av sesongens råvarer, servert med ferskt hjemmebakt brød og smør.' },
-  { id:6, name:'Dessert',      cat:'dessert', emoji:'🍮', price:89,  tag:'🍮 Søt',       img:'images/dessert.jpg', shortDesc:'Søt avslutning — spør om dagens dessert.',                   fullDesc:'Søt avslutning på måltidet – spør servitøren om dagens dessert. Wienerkake, sjokoladekake eller is.' },
-  { id:7, name:'Brus / Vann',  cat:'drink',   emoji:'🥤', price:45,  tag:'🥤 Drikke',   img:'images/brus.jpg',    shortDesc:'Cola, Fanta, Sprite eller iskaldt vann.',                    fullDesc:'Velg mellom Cola, Fanta, Sprite eller iskaldt mineralvann. Storglasset refilleres gratis.' },
-  { id:8, name:'Kaffe',        cat:'drink',   emoji:'☕', price:55,  tag:'☕ Varm',      img:'images/kaffe.jpg',   shortDesc:'Espresso, americano, latte eller cappuccino.',               fullDesc:'Vi serverer espresso, americano, latte, cappuccino og flat white. Laget med nøye utvalgte bønner.' },
-];
+  function openLightbox(src, alt, fullscreen) {
+    lastFocused = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lightbox.classList.toggle('fullscreenView', !!fullscreen);
+    lightbox.classList.add('open');
+    lbClose.focus();
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.classList.remove('fullscreenView');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
 
-var CATS = [
-  { id:'all',     label:'Alle' },
-  { id:'main',    label:'Hovedretter' },
-  { id:'light',   label:'Lett' },
-  { id:'soup',    label:'Suppe' },
-  { id:'dessert', label:'Dessert' },
-  { id:'drink',   label:'Drikke' },
-];
-
-/* ── Lagring ────────────────────────────────────────────── */
-function lsGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
-function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function getMenu(){
-  var v = lsGet(MENU_KEY);
-  var data = (v&&v.length) ? v : DEF_MENU;
-  /* Merge uploaded images from separate store so they survive refreshes */
-  try {
-    var imgs = JSON.parse(localStorage.getItem('ffMenuImgs') || '{}');
-    data = data.map(function(item) {
-      if (imgs[String(item.id)]) {
-        return Object.assign({}, item, { img: imgs[String(item.id)] });
-      }
-      return item;
+  items.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      openLightbox(btn.getAttribute('data-full'), img ? img.alt : '');
     });
-  } catch(e2) {}
-  return data;
-}
-
-/* ── Render menykort ────────────────────────────────────── */
-function renderMenu(filterCat, searchQ) {
-  var data   = getMenu();
-  var grid   = document.getElementById('menuCards');
-  var empty  = document.getElementById('menuEmpty');
-  var count  = document.getElementById('menuCount');
-  var cat    = filterCat  || currentCat;
-  var q      = (searchQ !== undefined ? searchQ : currentSearch).toLowerCase().trim();
-
-  var filtered = data.filter(function(item) {
-    var catOk  = (cat === 'all') || (item.cat === cat);
-    var nameOk = !q || item.name.toLowerCase().indexOf(q) >= 0
-                    || (item.fullDesc||'').toLowerCase().indexOf(q) >= 0;
-    return catOk && nameOk;
   });
 
-  if (!filtered.length) {
-    grid.innerHTML = '';
-    if (empty) { empty.hidden = false; empty.textContent = 'Ingen treff. Prøv et annet søk eller kategori.'; }
-    if (count) count.textContent = '';
-    return;
-  }
-  if (empty) empty.hidden = true;
-  if (count) count.textContent = filtered.length + ' retter';
-
-  grid.innerHTML = filtered.map(function(item) {
-    var hasImg = item.img && item.img.length > 0;
-    /* If img is a data URL (uploaded) or a path, use it; otherwise show emoji */
-    var imgHTML = '';
-    if (hasImg) {
-      imgHTML = '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy" '
-              + 'onload="this.classList.add(\'loaded\')" '
-              + 'onerror="this.style.display=\'none\';this.previousSibling.style.display=\'block\'" />';
-    }
-    return '<article class="card" data-id="' + item.id + '" tabindex="0"'
-      + ' data-cat="' + item.cat + '" data-name="' + item.name.toLowerCase() + '">'
-      + '<div class="cardImg" style="cursor:zoom-in" data-zoom="1">'
-      + '<span style="' + (hasImg ? 'display:none' : '') + '">' + item.emoji + '</span>'
-      + imgHTML
-      + '</div>'
-      + '<div class="cardTop"><h3>' + item.name + '</h3><span class="price">' + item.price + ' kr</span></div>'
-      + '<p>' + item.shortDesc + '</p>'
-      + '<div class="cardActions">'
-      + '<span class="tag">' + item.tag + '</span>'
-      + '<span class="menuViewHint">Trykk for mer →</span>'
-      + '</div></article>';
-  }).join('');
-
-  /* Bind click → open modal */
-  var cards = grid.querySelectorAll('.card');
-  for (var i = 0; i < cards.length; i++) {
-    (function(card) {
-      card.addEventListener('click', function(e) {
-        /* If clicking the image area, open zoom first */
-        if (e.target.closest('[data-zoom]') && e.target.tagName === 'IMG') {
-          openZoom(e.target.src, card.querySelector('h3').textContent);
-          return;
-        }
-        openModal(card);
-      });
-      card.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); }
-      });
-    })(cards[i]);
-  }
-
-  /* Re-run script.js add-to-cart sync */
-  if (typeof syncMenuButtons === 'function') syncMenuButtons();
-}
-
-/* ── Kategori-chips ─────────────────────────────────────── */
-var currentCat    = 'all';
-var currentSearch = '';
-
-function buildChips() {
-  var wrap = document.getElementById('menuChips');
-  if (!wrap) return;
-  wrap.innerHTML = CATS.map(function(c) {
-    return '<button class="chip' + (c.id === 'all' ? ' active' : '') + '" data-filter="' + c.id + '" type="button">' + c.label + '</button>';
-  }).join('');
-  var btns = wrap.querySelectorAll('.chip');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', function() {
-      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-      this.classList.add('active');
-      currentCat = this.getAttribute('data-filter');
-      renderMenu();
+  /* Fremhevet «Se hele pizzamenyen»-knapp åpner i fullskjerm */
+  var fullMenuBtn = document.getElementById('fullMenuBtn');
+  if (fullMenuBtn) {
+    fullMenuBtn.addEventListener('click', function () {
+      openLightbox(fullMenuBtn.getAttribute('data-full'), 'Pizzameny med priser', true);
     });
   }
-}
 
-var searchEl = document.getElementById('menuSearch');
-if (searchEl) {
-  searchEl.addEventListener('input', function() {
-    currentSearch = this.value;
-    renderMenu();
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
   });
-}
-
-/* ── MODAL ──────────────────────────────────────────────── */
-var overlay      = document.getElementById('modalOverlay');
-var modalTitle   = document.getElementById('modalTitle');
-var modalPrice   = document.getElementById('modalPrice');
-var modalDesc    = document.getElementById('modalDesc');
-var modalTag     = document.getElementById('modalTag');
-var modalEmoji   = document.getElementById('modalEmoji');
-var modalImgEl   = document.getElementById('modalImgEl');
-var currentModalId = null;
-
-function openModal(card) {
-  var id   = parseInt(card.getAttribute('data-id'));
-  currentModalId = id;
-  var menu = getMenu();
-  var item = null;
-  for (var i = 0; i < menu.length; i++) { if (menu[i].id === id) { item = menu[i]; break; } }
-  if (!item) return;
-
-  modalTitle.textContent = item.name;
-  modalPrice.textContent = item.price + ' kr';
-  modalDesc.textContent  = item.fullDesc || item.shortDesc;
-  modalTag.textContent   = item.tag;
-  modalEmoji.textContent = item.emoji;
-
-  /* Image or emoji */
-  if (item.img) {
-    modalImgEl.src = item.img;
-    modalImgEl.alt = item.name;
-    modalImgEl.onload  = function() { modalImgEl.classList.add('loaded'); modalEmoji.style.display = 'none'; };
-    modalImgEl.onerror = function() { modalImgEl.classList.remove('loaded'); modalEmoji.style.display = 'block'; };
-    modalEmoji.style.display = 'none';
-    if (modalImgEl.complete && modalImgEl.naturalWidth) {
-      modalImgEl.classList.add('loaded'); modalEmoji.style.display = 'none';
-    }
-  } else {
-    modalImgEl.src = ''; modalImgEl.classList.remove('loaded'); modalEmoji.style.display = 'block';
-  }
-
-  /* Add to cart button */
-  var addBtn = document.getElementById('modalAddBtn');
-  var cart   = {};
-  try { cart = JSON.parse(sessionStorage.getItem('fireflyCart')) || {}; } catch(e) {}
-  var qty = cart[id] || 0;
-  addBtn.textContent = qty > 0 ? '+ Legg i kurv (' + qty + ')' : '+ Legg i kurv';
-  addBtn.style.cssText = '';
-
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
-
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
-overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
-document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeModal(); closeZoom(); } });
-
-/* Add to cart from modal */
-document.getElementById('modalAddBtn').addEventListener('click', function() {
-  if (!currentModalId) return;
-  var cart = {};
-  try { cart = JSON.parse(sessionStorage.getItem('fireflyCart')) || {}; } catch(e) {}
-  cart[currentModalId] = (cart[currentModalId] || 0) + 1;
-  sessionStorage.setItem('fireflyCart', JSON.stringify(cart));
-
-  var btn = document.getElementById('modalAddBtn');
-  btn.textContent = '✅ Lagt til (' + cart[currentModalId] + ')';
-  btn.style.background  = 'rgba(50,200,100,.12)';
-  btn.style.borderColor = 'rgba(50,200,100,.35)';
-  btn.style.color       = '#4caf6e';
-  setTimeout(function() {
-    btn.textContent = '+ Legg i kurv (' + cart[currentModalId] + ')';
-    btn.style.cssText = '';
-  }, 1200);
-
-  /* Update badge */
-  var total = 0;
-  var vals = Object.values ? Object.values(cart) : Object.keys(cart).map(function(k){ return cart[k]; });
-  for (var i=0; i<vals.length; i++) total += vals[i];
-  var badge = document.getElementById('orderBadge');
-  if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
-
-  if (typeof syncMenuButtons === 'function') syncMenuButtons();
-});
-
-/* ── ZOOM OVERLAY ───────────────────────────────────────── */
-var zoomOverlay = document.createElement('div');
-zoomOverlay.id = 'zoomOverlay';
-zoomOverlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.92);'
-  + 'align-items:center;justify-content:center;cursor:zoom-out;padding:1rem;backdrop-filter:blur(8px)';
-zoomOverlay.innerHTML = '<img id="zoomImg" style="max-width:90vw;max-height:88vh;border-radius:16px;'
-  + 'object-fit:contain;box-shadow:0 24px 80px rgba(0,0,0,.8);transform:scale(0.92);'
-  + 'transition:transform .3s cubic-bezier(0.34,1.56,0.64,1),opacity .25s ease;opacity:0"/>'
-  + '<button style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.12);'
-  + 'border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:40px;height:40px;'
-  + 'font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;'
-  + 'transition:background .2s" onmouseenter="this.style.background=\'rgba(255,255,255,.22)\'"'
-  + ' onmouseleave="this.style.background=\'rgba(255,255,255,.12)\'" onclick="closeZoom()">✕</button>';
-document.body.appendChild(zoomOverlay);
-
-function openZoom(src, name) {
-  var img = document.getElementById('zoomImg');
-  img.src = src; img.alt = name || '';
-  img.style.transform = 'scale(0.92)'; img.style.opacity = '0';
-  zoomOverlay.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-  requestAnimationFrame(function() {
-    img.style.transform = 'scale(1)'; img.style.opacity = '1';
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
   });
-}
-function closeZoom() {
-  var img = document.getElementById('zoomImg');
-  img.style.transform = 'scale(0.92)'; img.style.opacity = '0';
-  setTimeout(function() { zoomOverlay.style.display = 'none'; document.body.style.overflow = ''; }, 250);
-}
-zoomOverlay.addEventListener('click', function(e) { if (e.target === zoomOverlay) closeZoom(); });
-
-/* Also open zoom from modal image */
-if (modalImgEl) {
-  modalImgEl.style.cursor = 'zoom-in';
-  modalImgEl.addEventListener('click', function() {
-    if (this.src && this.classList.contains('loaded')) openZoom(this.src, modalTitle.textContent);
-  });
-}
-
-/* ════════════════════════════════════════════════════════
-   ADMIN PANEL
-════════════════════════════════════════════════════════ */
-/* Inject admin toggle button after menuCards section */
-(function injectAdmin() {
-  var menuSection = document.querySelector('.menu');
-  if (!menuSection) return;
-
-  var adminWrap = document.createElement('div');
-  adminWrap.id = 'menuAdminWrap';
-  adminWrap.style.cssText = 'text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border2)';
-
-  adminWrap.innerHTML = ''
-  + '<button id="mAdminOpenBtn" style="background:none;border:1px solid var(--border2);color:var(--muted2);'
-  + 'border-radius:100px;padding:.5rem 1.2rem;font-size:.78rem;font-family:var(--ff-sans);cursor:pointer;'
-  + 'transition:color .25s,border-color .25s,background .25s">🔒 Meny-adminpanel</button>'
-
-  + '<div id="mAdminLogin" style="display:none;max-width:360px;margin:1.25rem auto 0;text-align:left">'
-  + '<input type="password" id="mAdminPw" placeholder="Skriv inn passord…" autocomplete="current-password" style="'
-  + 'width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;'
-  + 'padding:.85rem 1rem;color:var(--text);font-family:var(--ff-sans);font-size:.9rem;outline:none;margin-bottom:.75rem;'
-  + 'transition:border-color .25s,box-shadow .25s"/>'
-  + '<div id="mAdminErr" style="display:none;font-size:.82rem;color:#ff6b6b;margin-bottom:.75rem">Feil passord — prøv igjen.</div>'
-  + '<button class="btn primary" id="mAdminLoginBtn" style="width:100%">Logg inn</button>'
-  + '</div>'
-
-  + '<div id="mAdminPanel" style="display:none;text-align:left;margin-top:1.5rem;'
-  + 'background:var(--surface);border:1px solid rgba(232,184,109,.22);border-radius:22px;padding:2rem">'
-
-  /* Panel header */
-  + '<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.25rem;flex-wrap:wrap">'
-  + '<h3 style="font-family:var(--ff-serif);font-size:1.55rem;font-weight:400;color:var(--gold)">✏️ Rediger meny</h3>'
-  + '<button id="mCloseBtn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--surface2);'
-  + 'border:1px solid var(--border2);color:var(--muted);border-radius:10px;padding:.35rem .85rem;'
-  + 'font-size:.78rem;font-family:var(--ff-sans);cursor:pointer">▲ Lukk</button>'
-  + '<button id="mLogoutBtn" style="margin-left:auto;background:none;border:none;color:var(--muted2);'
-  + 'font-size:.78rem;cursor:pointer;font-family:var(--ff-sans);padding:.3rem .7rem;border-radius:8px">Logg ut ↩</button>'
-  + '</div>'
-  + '<p style="font-size:.85rem;color:var(--muted);margin-bottom:2rem">Legg til, endre eller slett menyretter. Trykk «Lagre» — menyen oppdateres med én gang.</p>'
-
-  /* Item list */
-  + '<div id="mItemList" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem"></div>'
-  + '<button id="mAddItem" style="width:100%;padding:.8rem;border:1px dashed var(--border);background:transparent;'
-  + 'color:var(--muted);border-radius:14px;font-family:var(--ff-sans);font-size:.875rem;cursor:pointer;'
-  + 'transition:border-color .25s,color .25s,background .25s">＋ Legg til ny rett</button>'
-
-  /* Save bar */
-  + '<div style="position:sticky;bottom:1.5rem;background:var(--surface);border:1px solid rgba(232,184,109,.25);'
-  + 'border-radius:100px;padding:.75rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;'
-  + 'box-shadow:0 8px 32px rgba(0,0,0,.45);margin-top:2rem;backdrop-filter:blur(12px);z-index:10">'
-  + '<button class="btn primary" id="mSaveBtn">💾 Lagre meny</button>'
-  + '<span id="mSaveMsg" style="font-size:.82rem;color:#68d391;display:none">✅ Meny lagret!</span>'
-  + '<button id="mCloseBtnB" style="margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;'
-  + 'background:var(--surface2);border:1px solid var(--border2);color:var(--muted);border-radius:10px;'
-  + 'padding:.35rem .85rem;font-size:.78rem;font-family:var(--ff-sans);cursor:pointer">▲ Lukk</button>'
-  + '</div>'
-  + '</div>'
-
-  /* Reopen bar */
-  + '<div id="mReopenBar" style="display:none;margin-top:1.5rem;align-items:center;justify-content:space-between;'
-  + 'gap:1rem;padding:.85rem 1.25rem;background:var(--surface);border:1px solid rgba(232,184,109,.22);'
-  + 'border-radius:16px">'
-  + '<span style="font-size:.85rem;color:var(--muted)">✅ <strong style="color:var(--gold)">Adminpanel lukket</strong> — du er fortsatt innlogget</span>'
-  + '<button id="mReopenBtn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold-glow);'
-  + 'border:1px solid rgba(232,184,109,.30);color:var(--gold);border-radius:100px;padding:.45rem 1rem;'
-  + 'font-size:.82rem;font-weight:500;font-family:var(--ff-sans);cursor:pointer">▼ Åpne igjen</button>'
-  + '</div>';
-
-  menuSection.appendChild(adminWrap);
-
-  /* ── Wire up admin buttons ── */
-
-  /* Open login */
-  document.getElementById('mAdminOpenBtn').addEventListener('click', function() {
-    var el = document.getElementById('mAdminLogin');
-    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
-    if (el.style.display === 'block') setTimeout(function(){ document.getElementById('mAdminPw').focus(); }, 50);
-  });
-
-  /* Login */
-  function doMLogin() {
-    var pw  = document.getElementById('mAdminPw').value;
-    var err = document.getElementById('mAdminErr');
-    if (pw === MENU_PASS) {
-      err.style.display = 'none';
-      document.getElementById('mAdminPw').value = '';
-      document.getElementById('mAdminLogin').style.display = 'none';
-      document.getElementById('mAdminOpenBtn').style.display = 'none';
-      document.getElementById('mReopenBar').style.display = 'none';
-      document.getElementById('mAdminPanel').style.display = 'block';
-      fillMAdmin();
-    } else {
-      err.style.display = 'block';
-      document.getElementById('mAdminPw').value = '';
-      document.getElementById('mAdminPw').focus();
-    }
-  }
-  document.getElementById('mAdminLoginBtn').addEventListener('click', doMLogin);
-  document.getElementById('mAdminPw').addEventListener('keydown', function(e){ if(e.key==='Enter') doMLogin(); });
-
-  /* Logout */
-  document.getElementById('mLogoutBtn').addEventListener('click', function() {
-    document.getElementById('mAdminPanel').style.display = 'none';
-    document.getElementById('mReopenBar').style.display = 'none';
-    document.getElementById('mAdminOpenBtn').style.display = '';
-  });
-
-  /* Close (stay logged in) */
-  function closeMPanel() {
-    document.getElementById('mAdminPanel').style.display = 'none';
-    document.getElementById('mReopenBar').style.display = 'flex';
-  }
-  document.getElementById('mCloseBtn').addEventListener('click', closeMPanel);
-  document.getElementById('mCloseBtnB').addEventListener('click', closeMPanel);
-
-  /* Reopen */
-  document.getElementById('mReopenBtn').addEventListener('click', function() {
-    document.getElementById('mReopenBar').style.display = 'none';
-    document.getElementById('mAdminPanel').style.display = 'block';
-    document.getElementById('mAdminPanel').scrollIntoView({ behavior:'smooth', block:'start' });
-  });
-
-  /* Add item */
-  document.getElementById('mAddItem').addEventListener('click', function() {
-    var newItem = {
-      id: Date.now(), name:'Ny rett', cat:'main', emoji:'🍽️',
-      price:99, tag:'✨ Ny', img:'', shortDesc:'Kort beskrivelse.',
-      fullDesc:'Full beskrivelse av retten.'
-    };
-    var list = document.getElementById('mItemList');
-    var tmp  = document.createElement('div');
-    tmp.innerHTML = mItemHTML(newItem);
-    var el = tmp.firstElementChild;
-    bindMItem(el);
-    list.appendChild(el);
-    el.scrollIntoView({ behavior:'smooth', block:'nearest' });
-  });
-
-  /* Save */
-  document.getElementById('mSaveBtn').addEventListener('click', function() {
-    var items = document.querySelectorAll('#mItemList .mItem');
-    var menu  = [];
-    for (var i = 0; i < items.length; i++) {
-      var el   = items[i];
-      var itemId = el.querySelector('.miId').value;
-      var img    = el.querySelector('.miImg').value.trim();
-      /* Check imgStore for uploaded images (survives page refresh) */
-      window._menuImgStore = window._menuImgStore || {};
-      var storedUpload = window._menuImgStore[itemId];
-      if (!storedUpload) {
-        /* Also check localStorage imgs */
-        try {
-          var imgs = JSON.parse(localStorage.getItem('ffMenuImgs') || '{}');
-          storedUpload = imgs[itemId];
-        } catch(e2) {}
-      }
-      if (storedUpload) img = storedUpload;
-      else if (!img) {
-        /* Fall back to original img from loaded menu data */
-        var origMenu = getMenu();
-        for (var mi=0; mi<origMenu.length; mi++) {
-          if (String(origMenu[mi].id) === String(itemId) && origMenu[mi].img) {
-            img = origMenu[mi].img; break;
-          }
-        }
-      }
-      menu.push({
-        id:         parseInt(el.querySelector('.miId').value)  || Date.now() + i,
-        name:       el.querySelector('.miName').value.trim()   || 'Rett',
-        cat:        el.querySelector('.miCat').value           || 'main',
-        emoji:      el.querySelector('.miEmoji').value.trim()  || '🍽️',
-        price:      parseInt(el.querySelector('.miPrice').value)|| 0,
-        tag:        el.querySelector('.miTag').value.trim()    || '✨ Ny',
-        img:        img,
-        shortDesc:  el.querySelector('.miShort').value.trim()  || '',
-        fullDesc:   el.querySelector('.miFull').value.trim()   || '',
-      });
-    }
-    lsSet(MENU_KEY, menu);
-    renderMenu();
-    var msg = document.getElementById('mSaveMsg');
-    msg.style.display = 'inline';
-    setTimeout(function(){ msg.style.display = 'none'; }, 2500);
-  });
-
 })();
-
-/* ── Admin item HTML ──────────────────────────────────── */
-var CAT_OPTS = CATS.filter(function(c){ return c.id !== 'all'; });
-
-function mItemHTML(o) {
-  var catOptions = CAT_OPTS.map(function(c) {
-    return '<option value="' + c.id + '"' + (o.cat === c.id ? ' selected' : '') + '>' + c.label + '</option>';
-  }).join('');
-
-  var previewStyle = 'background:var(--surface3);border-radius:8px;overflow:hidden;height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem;font-size:2rem';
-
-  return '<div class="mItem" style="background:var(--surface2);border:1px solid var(--border2);border-radius:14px;padding:1.25rem;position:relative">'
-    + '<input type="hidden" class="miId" value="' + o.id + '"/>'
-    + '<button class="mDelBtn" type="button" style="position:absolute;top:.75rem;right:.75rem;background:none;border:1px solid rgba(255,80,80,.18);color:rgba(255,100,100,.5);border-radius:8px;padding:.25rem .55rem;font-size:.72rem;cursor:pointer;font-family:var(--ff-sans)">Slett</button>'
-
-    /* Image preview */
-    + '<div class="miPreview" style="' + previewStyle + '">'
-    + (o.img ? '<img src="' + o.img + '" style="max-height:80px;max-width:100%;object-fit:cover;border-radius:8px" onerror="this.style.display=\'none\'" />' : '<span class="miPreviewEmoji">' + o.emoji + '</span>')
-    + '</div>'
-
-    /* Row 1 */
-    + '<div style="display:grid;grid-template-columns:1fr 1fr 80px 80px;gap:.65rem;margin-bottom:.65rem">'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Navn</label>'
-    + '<input class="miName" value="' + o.name + '" style="' + inputStyle() + '"/></div>'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Kategori</label>'
-    + '<select class="miCat" style="' + inputStyle() + '">' + catOptions + '</select></div>'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Emoji</label>'
-    + '<input class="miEmoji" value="' + o.emoji + '" maxlength="4" style="' + inputStyle() + '"/></div>'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Pris kr</label>'
-    + '<input type="number" class="miPrice" value="' + o.price + '" min="0" style="' + inputStyle() + '"/></div>'
-    + '</div>'
-
-    /* Row 2 */
-    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.65rem">'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Tag / merkelapp</label>'
-    + '<input class="miTag" value="' + o.tag + '" placeholder="🔥 Populær" style="' + inputStyle() + '"/></div>'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Kort beskrivelse (kortet)</label>'
-    + '<input class="miShort" value="' + o.shortDesc + '" style="' + inputStyle() + '"/></div>'
-    + '</div>'
-
-    /* Row 3 - full desc */
-    + '<div style="margin-bottom:.65rem"><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Full beskrivelse (popup)</label>'
-    + '<textarea class="miFull" rows="2" style="' + inputStyle() + 'resize:vertical;min-height:60px">' + o.fullDesc + '</textarea></div>'
-
-    /* Row 4 - image */
-    + '<div style="display:grid;grid-template-columns:1fr auto;gap:.65rem;align-items:end">'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Bilde-URL (valgfritt)</label>'
-    + '<input class="miImg" value="' + (o.img && !o.img.startsWith('data:') ? o.img : '') + '" placeholder="images/burger.jpg eller https://..." style="' + inputStyle() + '"/></div>'
-    + '<div><label style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Last opp bilde</label>'
-    + '<label style="display:inline-flex;align-items:center;gap:.4rem;background:var(--surface);border:1px solid var(--border2);color:var(--muted);border-radius:10px;padding:.68rem .9rem;font-size:.82rem;cursor:pointer;font-family:var(--ff-sans);transition:border-color .25s,color .25s">'
-    + '📎 Velg fil<input type="file" class="miFile" accept="image/*" style="display:none"/></label>'
-    + '</div></div>'
-    + '</div>';
-}
-
-function inputStyle() {
-  return 'width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:10px;'
-       + 'padding:.7rem .9rem;color:var(--text);font-family:var(--ff-sans);font-size:.875rem;outline:none;';
-}
-
-function bindMItem(el) {
-  /* Delete — also clean up stored image */
-  el.querySelector('.mDelBtn').addEventListener('click', function() {
-    var itemId = el.querySelector('.miId').value;
-    try {
-      var imgs = JSON.parse(localStorage.getItem('ffMenuImgs') || '{}');
-      delete imgs[itemId];
-      localStorage.setItem('ffMenuImgs', JSON.stringify(imgs));
-    } catch(e2) {}
-    if (window._menuImgStore) delete window._menuImgStore[itemId];
-    el.remove();
-  });
-
-  /* File upload → convert to data URL → store in imgStore + preview */
-  var fileInput = el.querySelector('.miFile');
-  fileInput.addEventListener('change', function() {
-    var file = this.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      var dataUrl = e.target.result;
-      var itemId  = el.querySelector('.miId').value;
-      /* Store in JS map AND persist to localStorage immediately */
-      window._menuImgStore = window._menuImgStore || {};
-      window._menuImgStore[itemId] = dataUrl;
-      try {
-        var imgs = JSON.parse(localStorage.getItem('ffMenuImgs') || '{}');
-        imgs[itemId] = dataUrl;
-        localStorage.setItem('ffMenuImgs', JSON.stringify(imgs));
-      } catch(e2) {}
-      /* Update preview */
-      var preview = el.querySelector('.miPreview');
-      preview.innerHTML = '<img src="' + dataUrl + '" style="max-height:80px;max-width:100%;object-fit:cover;border-radius:8px"/>';
-      /* Clear URL field */
-      el.querySelector('.miImg').value = '';
-      el.setAttribute('data-uploaded', '1');
-    };
-    reader.readAsDataURL(file);
-  });
-
-  /* URL field → live preview */
-  el.querySelector('.miImg').addEventListener('input', function() {
-    var url = this.value.trim();
-    if (!url) return;
-    var preview = el.querySelector('.miPreview');
-    var emojiEl = preview.querySelector('.miPreviewEmoji');
-    if (emojiEl) emojiEl.style.display = 'none';
-    var existing = preview.querySelector('img');
-    if (existing) { existing.src = url; }
-    else {
-      preview.innerHTML = '<img src="' + url + '" style="max-height:80px;max-width:100%;object-fit:cover;border-radius:8px" onerror="this.style.display=\'none\'"/>';
-    }
-    el.setAttribute('data-img', ''); /* Clear so URL is used */
-  });
-}
-
-function fillMAdmin() {
-  var menu = getMenu();
-  var list = document.getElementById('mItemList');
-  list.innerHTML = '';
-  for (var i = 0; i < menu.length; i++) {
-    var tmp = document.createElement('div');
-    tmp.innerHTML = mItemHTML(menu[i]);
-    var el = tmp.firstElementChild;
-    bindMItem(el);
-    list.appendChild(el);
-  }
-}
-
-/* ── Cart badge + order bubble sync ────────────────────── */
-function loadCart() {
-  try { return JSON.parse(sessionStorage.getItem('fireflyCart')) || {}; } catch(e) { return {}; }
-}
-function syncMenuButtons() {
-  var cart = loadCart();
-  var cards = document.querySelectorAll('#menuCards .card');
-  var badge = document.getElementById('orderBadge');
-  /* Update bubble badge */
-  var total = 0;
-  var vals  = Object.keys(cart).map(function(k){ return cart[k]; });
-  for (var i=0; i<vals.length; i++) total += vals[i];
-  if (badge) { badge.textContent = total; badge.style.display = total > 0 ? 'flex' : 'none'; }
-}
-syncMenuButtons();
-
-/* ── Init ───────────────────────────────────────────────── */
-buildChips();
-renderMenu();
 </script>
 </body>
 </html>

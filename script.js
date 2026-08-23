@@ -4,6 +4,29 @@
 //           booking / thanks / minkonto
 // ================================================
 
+
+// ── FELLES MENYDATA FOR BESTILLING ────────────────
+// Én datakilde brukes både på booking-siden og i bestillingsboblen.
+window.FIREFLY_MENU = [
+  { id:1, name:'Burger',       price:150, desc:'Saftig burger med pommes frites og husets dressing.',       cat:'main',    tag:'🔥 Populær', emoji:'🍔' },
+  { id:2, name:'Kyllingpizza', price:200, desc:'Sprø bunn med mozzarella, grillet kylling og paprika.',     cat:'main',    tag:'✨ Ny',       emoji:'🍕' },
+  { id:3, name:'Frisk salat',  price:119, desc:'Blandede blader, cherrytomater, agurk og vinaigrette.',     cat:'light',   tag:'🥗 Lett',     emoji:'🥗' },
+  { id:4, name:'Kremet pasta', price:179, desc:'Fettuccine med grillet kylling i kremet hvitløkssaus.',     cat:'main',    tag:'⭐ Anbefalt', emoji:'🍝' },
+  { id:5, name:'Dagens suppe', price:99,  desc:'Varm suppe av sesongens råvarer, servert med ferskt brød.', cat:'soup',    tag:'🍲 Dagens',   emoji:'🍲' },
+  { id:6, name:'Dessert',      price:89,  desc:'Søt avslutning — spør servitøren om dagens dessert.',       cat:'dessert', tag:'🍮 Søt',      emoji:'🍮' },
+  { id:7, name:'Brus / Vann',  price:45,  desc:'Cola, Fanta, Sprite eller iskaldt vann.',                   cat:'drink',   tag:'🥤 Drikke',   emoji:'🥤' },
+  { id:8, name:'Kaffe',        price:55,  desc:'Espresso, americano, latte eller cappuccino.',               cat:'drink',   tag:'☕ Varm',     emoji:'☕' },
+];
+
+// Registrer service worker uansett hvilken side brukeren besøker først.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(err => {
+      console.warn('Service worker kunne ikke registreres:', err);
+    });
+  });
+}
+
 // ── 1) TEMA (lys / mørk) ─────────────────────────
 (() => {
   const toggle = document.getElementById('themeToggle');
@@ -127,57 +150,14 @@
 
 // ── 6) DATOFELT — IKKE TILLAT FORTIDEN ───────────
 (() => {
-  const dateInput = document.getElementById('dateInput');
+  const dateInput = document.getElementById('rf-date');
   if (!dateInput) return;
-  dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
-})();
 
-
-// ── 7) MENY — SØK OG FILTER ─────────────────────
-(() => {
-  const searchInput = document.getElementById('menuSearch');
-  const chips       = document.querySelectorAll('.chip[data-filter]');
-  const menuCards   = document.querySelectorAll('#menuCards .card');
-  const emptyMsg    = document.getElementById('menuEmpty');
-  const countMsg    = document.getElementById('menuCount');
-
-  if (!searchInput || !menuCards.length) return;
-
-  let activeFilter = 'all';
-
-  function applyFilters() {
-    const q = searchInput.value.trim().toLowerCase();
-    let visible = 0;
-
-    menuCards.forEach(card => {
-      const nameMatch = (card.dataset.name || '').toLowerCase().includes(q);
-      const textMatch = card.textContent.toLowerCase().includes(q);
-      const catMatch  = activeFilter === 'all' || card.dataset.cat === activeFilter;
-      const show      = (nameMatch || textMatch) && catMatch;
-
-      card.style.display = show ? '' : 'none';
-      if (show) visible++;
-    });
-
-    if (emptyMsg) emptyMsg.hidden = visible > 0;
-    if (countMsg) {
-      countMsg.textContent = visible > 0
-        ? `Viser ${visible} av ${menuCards.length} retter`
-        : '';
-    }
-  }
-
-  chips.forEach(btn => {
-    btn.addEventListener('click', () => {
-      chips.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      applyFilters();
-    });
-  });
-
-  searchInput.addEventListener('input', applyFilters);
-  applyFilters();
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  dateInput.min = `${year}-${month}-${day}`;
 })();
 
 
@@ -215,16 +195,7 @@
 
   const CART_KEY = 'fireflyCart';
 
-  const MENU_DATA = [
-    { id:1, name:'Burger',       price:150 },
-    { id:2, name:'Kyllingpizza', price:200 },
-    { id:3, name:'Frisk salat',  price:119 },
-    { id:4, name:'Kremet pasta', price:179 },
-    { id:5, name:'Dagens suppe', price:99  },
-    { id:6, name:'Dessert',      price:89  },
-    { id:7, name:'Brus / Vann',  price:45  },
-    { id:8, name:'Kaffe',        price:55  },
-  ];
+  const menuData = window.FIREFLY_MENU || [];
 
   function loadCart() {
     try { return JSON.parse(sessionStorage.getItem(CART_KEY)) || {}; }
@@ -238,7 +209,7 @@
   }
   function cartTotal(cart) {
     return Object.entries(cart).reduce((s, [id, q]) => {
-      const it = MENU_DATA.find(m => m.id === +id);
+      const it = menuData.find(m => m.id === +id);
       return s + (it ? it.price * q : 0);
     }, 0);
   }
@@ -252,13 +223,13 @@
     badge.style.display = count > 0 ? 'flex' : 'none';
 
     if (count === 0) {
-      listEl.innerHTML      = '<p class="orderEmpty">Ingen retter lagt til ennå.<br/>Gå til menyen og trykk «Legg til».</p>';
+      listEl.innerHTML      = '<p class="orderEmpty">Ingen retter lagt til ennå.<br/>Gå til «Bestill mat» for å legge til retter.</p>';
       totalEl.style.display = 'none';
       sendBtn.style.display = 'none';
     } else {
       const entries = Object.entries(cart).filter(([, q]) => q > 0);
       listEl.innerHTML = entries.map(([id, qty]) => {
-        const it = MENU_DATA.find(m => m.id === +id);
+        const it = menuData.find(m => m.id === +id);
         if (!it) return '';
         return `<div class="orderItem">
           <span class="orderItemName">${it.name} × ${qty}</span>
@@ -277,7 +248,6 @@
           delete cart2[btn.dataset.id];
           saveCart(cart2);
           renderOrder();
-          syncMenuButtons();
         });
       });
     }
@@ -302,66 +272,9 @@
   clearBtn?.addEventListener('click', () => {
     saveCart({});
     renderOrder();
-    syncMenuButtons();
   });
 
-  function syncMenuButtons() {
-    const cart = loadCart();
-    document.querySelectorAll('#menuCards .card').forEach(card => {
-      const actionDiv = card.querySelector('.cardActions');
-      if (!actionDiv) return;
-
-      const nameEl   = card.querySelector('h3');
-      const priceEl  = card.querySelector('.price');
-      const name     = nameEl  ? nameEl.textContent.trim()  : 'Rett';
-      const priceStr = priceEl ? priceEl.textContent.trim() : '0 kr';
-      const price    = parseInt(priceStr.replace(/[^0-9]/g, ''), 10) || 0;
-
-      const menuItem = MENU_DATA.find(m => m.name === name);
-      const itemId   = menuItem ? menuItem.id : null;
-      const qty      = itemId ? (cart[itemId] || 0) : 0;
-
-      let btn = actionDiv.querySelector('.addToCartBtn');
-
-      if (!btn) {
-        const oldLink = actionDiv.querySelector('a.btn');
-        if (oldLink) oldLink.remove();
-
-        btn = document.createElement('button');
-        btn.className = 'btn ghost btn-sm addToCartBtn';
-        btn.type = 'button';
-        actionDiv.appendChild(btn);
-
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          if (!itemId) return;
-          const cart2 = loadCart();
-          cart2[itemId] = (cart2[itemId] || 0) + 1;
-          saveCart(cart2);
-          renderOrder();
-          syncMenuButtons();
-
-          badge.classList.remove('bump');
-          void badge.offsetWidth;
-          badge.classList.add('bump');
-          setTimeout(() => badge.classList.remove('bump'), 300);
-        });
-      }
-
-      if (qty > 0) {
-        btn.textContent       = `✓ ${qty} i kurv`;
-        btn.style.color       = 'var(--gold)';
-        btn.style.borderColor = 'var(--gold-dim)';
-      } else {
-        btn.textContent       = '+ Legg til';
-        btn.style.color       = '';
-        btn.style.borderColor = '';
-      }
-    });
-  }
-
   renderOrder();
-  syncMenuButtons();
 })();
 
 
