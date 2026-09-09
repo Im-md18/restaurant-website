@@ -1,4 +1,4 @@
-// FireFly PWA Service Worker v6
+
 const CACHE = 'firefly-v11';
 const STATIC = [
   '/',

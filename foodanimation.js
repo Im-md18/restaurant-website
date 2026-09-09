@@ -1,14 +1,4 @@
-/* ============================================================
-   FireFly Restaurant — foodanimation.js  v4.0
-   · Full-screen canvas on hero sections
-   · Three depth layers with parallax
-   · Ember spark trails
-   · HOVER: cursor proximity makes nearby emojis scatter away
-     with spring return — fluid, organic, realistic
-   · CLICK/DRAG: grab an emoji, throw it with velocity
-   · Wall bounce with ember burst on impact
-   · Touch support
-============================================================ */
+
 (function () {
   'use strict';
 

@@ -1,12 +1,4 @@
-// ================================================
-// FireFly — script.js
-// Deles av: index / menu / about / contact /
-//           booking / thanks / minkonto
-// ================================================
 
-
-// ── FELLES MENYDATA FOR BESTILLING ────────────────
-// Én datakilde brukes både på booking-siden og i bestillingsboblen.
 window.FIREFLY_MENU = [
   { id:1, name:'Burger',       price:150, desc:'Saftig burger med pommes frites og husets dressing.',       cat:'main',    tag:'🔥 Populær', emoji:'🍔' },
   { id:2, name:'Kyllingpizza', price:200, desc:'Sprø bunn med mozzarella, grillet kylling og paprika.',     cat:'main',    tag:'✨ Ny',       emoji:'🍕' },
